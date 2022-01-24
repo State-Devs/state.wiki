@@ -1,1 +1,1 @@
-Welcome to the state wiki!
+[Jump to Portal.](https://github.com/State-Devs/state/wiki/Main)

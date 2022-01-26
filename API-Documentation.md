@@ -34,7 +34,7 @@ Final format: `{chunk};{overrides};{owner?}`
   Response:
   ```json5
     {
-        "error": 200,
+        "code": 200,
         "group": "<group UUID/'null'>"
     }
   ```
@@ -91,7 +91,7 @@ Final format: `{chunk};{overrides};{owner?}`
   Response:
   ```json5
     {
-        "error": 200,
+        "code": 200,
         "name": "<str>"
     }
   ```
@@ -117,8 +117,17 @@ Final format: `{chunk};{overrides};{owner?}`
   Response:
   ```json5
     {
-        "error": 200,
-        "changes": "yyny" // "y" for each setting changed.
+        "code": 200,
+        "name": true,
+        "description": false,
+        "emblem": true,
+        // "setting name": was changed?
+        "settings": {
+            "pvp": true,
+            "public": true,
+            "interact": false,
+            "containers": false
+        }
     }
   ```
 
@@ -140,7 +149,7 @@ Final format: `{chunk};{overrides};{owner?}`
   Response:
   ```json5
     {
-        "error": 200,
+        "code": 200,
         "disbanded": false // true if 0 members left.
     }
   ```

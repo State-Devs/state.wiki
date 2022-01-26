@@ -1,5 +1,3 @@
-*Feel free to propose changes, I'll make us a networking wiki soon.*
-
 # API Detailer
 
 All 🔒 identified requests should require server-secure header authentication. All others can make for a public/keyed API if desired.

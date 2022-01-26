@@ -1,6 +1,8 @@
+*Feel free to propose changes, I'll make us a networking wiki soon.*
+
 # API Detailer
 
-All 🔒 identified requests should require server-only authentication. All others can make for a public API if desired.
+All 🔒 identified requests should require server-secure header authentication. All others can make for a public/keyed API if desired.
 
 ## Groupage System Endpoints
 
@@ -26,7 +28,7 @@ Final format: `{chunk};{overrides};{owner?}`
     {
         "name": "<limited length>",
         "emblem": "<3-5 char>",
-        "description": "<>",
+        "description": "<str>",
         "owner": "<player UUID>"
     }
   ```
@@ -76,13 +78,15 @@ Final format: `{chunk};{overrides};{owner?}`
     }
   ```
 
-- **DELETE** `/api/v1/groups/disband` - *POST* 🔒
+- **DELETE** `/api/v1/groups/<UUID>/disband` - *POST* 🔒
+
+  **NOTE**: This endpoint should only archive the group instead of deleting it incase it was incorrectly removed.
 
   Request:
   ```json5
     {
-        "group": "<group UUID>",
-        "reason": "<str>"
+        "reason": "<str>", // for logging
+        "user": "<player UUID>" // for logging
     }
   ```
 
@@ -90,7 +94,7 @@ Final format: `{chunk};{overrides};{owner?}`
   ```json5
     {
         "error": 200,
-        "name": "<str>" // maybe?
+        "name": "<str>"
     }
   ```
 
@@ -99,6 +103,9 @@ Final format: `{chunk};{overrides};{owner?}`
   Request:
   ```json5
     {
+        "name": "<str>",
+        "description": "<str>",
+        "emblem": "<str>",
         // "setting name": new value
         "settings": {
             "pvp": true,
@@ -150,3 +157,4 @@ Final format: `{chunk};{overrides};{owner?}`
         ...
     ]
   ```
+

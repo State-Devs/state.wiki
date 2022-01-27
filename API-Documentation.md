@@ -21,6 +21,8 @@ Final format: `{chunk};{overrides};{owner?}`
 
 - **CREATE** `/api/v1/groups` - *POST* 🔒
   
+  *This will remain **POST** for interpretative simplicity.*
+  
   Request:
   ```json5
     {
@@ -38,7 +40,7 @@ Final format: `{chunk};{overrides};{owner?}`
         "group": "<group UUID/'null'>"
     }
   ```
-- **READ** `/api/v1/groups/<UUID|emblem>?claims=true` - *GET*
+- **READ** `/api/v1/groups?search=<UUID|emblem>&claims=true` - *GET*
   
   If query `claims` is set to false, exclude the `claims` array in `settings`.
 
@@ -76,7 +78,7 @@ Final format: `{chunk};{overrides};{owner?}`
     }
   ```
 
-- **DELETE** `/api/v1/groups/<UUID>/disband` - *POST* 🔒
+- **DELETE** `/api/v1/groups/disband?group=<group UUID>&user=<player UUID>&reason=<str>` - *GET* 🔒
 
   **NOTE**: This endpoint should only archive the group instead of deleting it incase it was incorrectly removed.
 
@@ -96,11 +98,14 @@ Final format: `{chunk};{overrides};{owner?}`
     }
   ```
 
-- **UPDATE** `/api/v1/groups/<UUID>/settings` - *POST* 🔒
+- **UPDATE** `/api/v1/groups/settings` - *POST* 🔒
+
+  This will remain **POST** for interpretative simplicity.*
 
   Request:
   ```json5
     {
+        "group": "<group UUID>",
         "name": "<str>",
         "description": "<str>",
         "emblem": "<str>",
@@ -135,8 +140,10 @@ Final format: `{chunk};{overrides};{owner?}`
 
 ### Group Members
 
-- **UPDATE** `/api/v1/groups/<UUID>/members` - *POST* 🔒
+- **UPDATE** `/api/v1/groups/members?group=<group UUID>&user=<player UUID>&action=<0|1|2>&level=<0-255>` - *GET* 🔒
   
+  `action`: 0 - 'add', 1 - 'remove', 2 - 'promote'
+
   Request:
   ```json5
     {
@@ -154,7 +161,7 @@ Final format: `{chunk};{overrides};{owner?}`
     }
   ```
 
-- **READ** `/api/v1/groups/<UUID>/members` - *GET*
+- **READ** `/api/v1/groups/members?group=<group UUID>` - *GET*
   
   Response:
   ```json5
@@ -165,3 +172,25 @@ Final format: `{chunk};{overrides};{owner?}`
     ]
   ```
 
+---
+
+### User
+
+
+- **READ** `/api/v1/users?user=<player UUID>` - *GET*
+  
+  Response:
+  ```json5
+    {
+      "group": "<group UUID>",
+      "friends": [
+        "<player UUID>",
+        ...
+      ],
+      "locale": "<xx_XX>",
+      "rank": "<rank ID>",
+      "banned": true
+    }
+  ```
+
+*TODO: add friends api, locale api, rank api, permission?? api, and detailed moderation api*
